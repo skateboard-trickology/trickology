@@ -1,5 +1,5 @@
 ---
-iri: :Sadplant
+iri: :sadplant
 label: Sadplant
 aliases: []
 type: Trick
