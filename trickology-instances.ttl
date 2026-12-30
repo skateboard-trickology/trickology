@@ -1,4 +1,4 @@
-@prefix :        <https://skateboard.ontology/tricks#> .
+@prefix :        <https://w3id.org/trickology#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
@@ -10,12 +10,12 @@
 # INSTANCE DATA  (ABox)
 # ===========================================================================
 
-<https://skateboard.ontology/tricks/instances>
+<https://w3id.org/trickology/instances>
     a owl:Ontology ;
     rdfs:label "Skateboard Trickology — instances" ;
     owl:versionInfo "0.4" ;
-    owl:imports <https://skateboard.ontology/tricks> ;
-    rdfs:seeAlso <https://github.com/skateboard-trickology/skateboard-trickology> ;
+    owl:imports <https://w3id.org/trickology> ;
+    rdfs:seeAlso <https://github.com/skateboard-trickology/trickology> ;
     rdfs:comment """
 Skaters, tricks and composite tricks. Imports the TBox, which holds the
 classes, properties, enumerations and the Spin vocabulary.
@@ -28,9 +28,7 @@ nature — several tricks below have no :inventedBy at all because a
 plausible name was not good enough to assert. Those carry a
 skos:editorialNote saying what needs checking.
 
-Three tricks are drawn from the notes/ folder and are better sourced:
-:SmithGrind, :LosiGrind and :WeddleGrab. They link back to their notes
-with rdfs:seeAlso.
+Tricks with a note in notes/tricks/ link to it with rdfs:seeAlso.
 
 CONVENTION
   Trick and Skater IRIs are PascalCase: :SmithGrind, :MikeSmith.
@@ -177,7 +175,7 @@ CONVENTION
 # TRICKS — FLIP
 # ===========================================================================
 
-:Kickflip a :Fliptrick, owl:NamedIndividual ;
+:Kickflip a :FlipTrick, owl:NamedIndividual ;
     rdfs:label "Kickflip" ; skos:prefLabel "Kickflip"@en ; skos:altLabel "Magic flip"@en ;
     skos:definition "An ollie where the front foot flicks off the heel-side edge, spinning the board once around its long axis."@en ;
     :inventedBy :RodneyMullen ; :inventedYear "1983"^^xsd:gYear ;
@@ -189,7 +187,7 @@ CONVENTION
     skos:historyNote "The modern ollie kickflip is Mullen's. An earlier non-ollie version, the magic flip, existed in seventies freestyle and is a different trick under the same later name."@en ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:Heelflip a :Fliptrick, owl:NamedIndividual ;
+:Heelflip a :FlipTrick, owl:NamedIndividual ;
     rdfs:label "Heelflip" ; skos:prefLabel "Heelflip"@en ;
     skos:definition "A kickflip mirrored: the front foot flicks off the toe-side edge and the board spins the other way."@en ;
     :inventedBy :RodneyMullen ;
@@ -201,7 +199,7 @@ CONVENTION
     skos:editorialNote "Attribution to Mullen is the usual claim but is worth checking; the trick may have several near-simultaneous origins."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:TreFlip a :Fliptrick, owl:NamedIndividual ;
+:TreFlip a :FlipTrick, owl:NamedIndividual ;
     rdfs:label "360 Kickflip" ; skos:prefLabel "360 Kickflip"@en ;
     skos:altLabel "Tre flip"@en , "3 flip"@en , "360 flip"@en ;
     skos:definition "A kickflip combined with a backside 360 shove-it, so the board flips once and spins a full turn flat."@en ;
@@ -214,7 +212,7 @@ CONVENTION
     :difficulty :advanced ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:Hardflip a :Fliptrick, owl:NamedIndividual ;
+:Hardflip a :FlipTrick, owl:NamedIndividual ;
     rdfs:label "Hardflip" ; skos:prefLabel "Hardflip"@en ;
     skos:definition "A kickflip and a frontside pop shove-it at once, the board passing between the legs."@en ;
     :flipType :hardflipType ;
@@ -225,7 +223,7 @@ CONVENTION
     skos:editorialNote "Inventor not asserted. Daewon Song is often named but I have not seen this confirmed."@en ;
     :reviewStatus :unreviewed ; :confidence :lowConfidence .
 
-:BacksideKickflip a :Fliptrick, owl:NamedIndividual ;
+:BacksideKickflip a :FlipTrick, owl:NamedIndividual ;
     rdfs:label "Backside Kickflip" ; skos:prefLabel "Backside Kickflip"@en ;
     skos:definition "A kickflip with a backside 180 body rotation, landing fakie."@en ;
     :flipType :kickflipType ;
@@ -236,7 +234,7 @@ CONVENTION
     :difficulty :intermediate ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:NollieBacksideHeelflip a :Fliptrick, owl:NamedIndividual ;
+:NollieBacksideHeelflip a :FlipTrick, owl:NamedIndividual ;
     rdfs:label "Nollie Backside Heelflip" ; skos:prefLabel "Nollie Backside Heelflip"@en ;
     skos:definition "A heelflip popped off the nose with a backside 180 body rotation."@en ;
     :flipType :heelflipType ;
@@ -250,7 +248,7 @@ CONVENTION
 # TRICKS — AIR
 # ===========================================================================
 
-:FrontsideAir a :Airtrick, owl:NamedIndividual ;
+:FrontsideAir a :AirTrick, owl:NamedIndividual ;
     rdfs:label "Frontside Air" ; skos:prefLabel "Frontside Air"@en ;
     skos:definition "An air out of transition turning frontside, chest facing out of the ramp."@en ;
     :inventedBy :TonyAlva ; :inventedYear "1977"^^xsd:gYear ;
@@ -261,7 +259,7 @@ CONVENTION
     skos:historyNote "Usually credited to Tony Alva in a backyard pool in 1977, and treated as the first air out of a pool."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:BacksideAir a :Airtrick, owl:NamedIndividual ;
+:BacksideAir a :AirTrick, owl:NamedIndividual ;
     rdfs:label "Backside Air" ; skos:prefLabel "Backside Air"@en ;
     skos:definition "An air out of transition turning backside, back to the outside of the ramp."@en ;
     :typeOfAir :backsideAirType ;
@@ -271,7 +269,7 @@ CONVENTION
     skos:editorialNote "No inventor asserted. Attribution here is genuinely murky and would be a good first question for the review round."@en ;
     :reviewStatus :unreviewed ; :confidence :lowConfidence .
 
-:LienAir a :Airtrick, owl:NamedIndividual ;
+:LienAir a :AirTrick, owl:NamedIndividual ;
     rdfs:label "Lien Air" ; skos:prefLabel "Lien Air"@en ;
     skos:definition "A frontside air with the front hand grabbing heel side, leaning out over the nose."@en ;
     :inventedBy :NeilBlender ;
@@ -282,7 +280,8 @@ CONVENTION
     skos:historyNote "The name is Neil Blender spelled backwards."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:Madonna a :Airtrick, owl:NamedIndividual ;
+:Madonna a :AirTrick, owl:NamedIndividual ;
+    rdfs:seeAlso <https://github.com/skateboard-trickology/trickology/blob/main/notes/tricks/madonna.md> ;
     rdfs:label "Madonna" ; skos:prefLabel "Madonna"@en ;
     skos:definition "A lien air where the front foot kicks off the nose and the tail is tapped on the coping on the way back in."@en ;
     :inventedBy :TonyHawk ;
@@ -292,7 +291,8 @@ CONVENTION
     skos:editorialNote "The backside variant is usually credited elsewhere. The one-foot styling is not representable — see open question 4."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:FrigidAir a :Airtrick, owl:NamedIndividual ;
+:FrigidAir a :AirTrick, owl:NamedIndividual ;
+    rdfs:seeAlso <https://github.com/skateboard-trickology/trickology/blob/main/notes/tricks/frigid-air.md> ;
     rdfs:label "Frigid Air" ; skos:prefLabel "Frigid Air"@en ;
     skos:definition "A one-footed air where the front foot kicks out on the heel side."@en ;
     :typeOfAir :frigidAirType ;
@@ -301,7 +301,7 @@ CONVENTION
     skos:scopeNote "The mirror of a judo air, which kicks out on the toe side."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:JudoAir a :Airtrick, owl:NamedIndividual ;
+:JudoAir a :AirTrick, owl:NamedIndividual ;
     rdfs:label "Judo Air" ; skos:prefLabel "Judo Air"@en ;
     skos:definition "A one-footed air where the front foot kicks out on the toe side, usually with a nose grab."@en ;
     :typeOfAir :judoAirType ;
@@ -309,7 +309,7 @@ CONVENTION
     :difficulty :advanced ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:ChristAir a :Airtrick, owl:NamedIndividual ;
+:ChristAir a :AirTrick, owl:NamedIndividual ;
     rdfs:label "Christ Air" ; skos:prefLabel "Christ Air"@en ;
     skos:definition "An air where the board is held out to one side and both arms spread wide, the skater fully extended."@en ;
     :inventedBy :ChristianHosoi ;
@@ -320,7 +320,7 @@ CONVENTION
     skos:historyNote "The name plays on both the pose and Hosoi's first name."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:McTwist a :Airtrick, owl:NamedIndividual ;
+:McTwist a :AirTrick, owl:NamedIndividual ;
     rdfs:label "McTwist" ; skos:prefLabel "McTwist"@en ; skos:altLabel "540 McTwist"@en ;
     skos:definition "An inverted backside 540 with a weddle grab, the body flipping as it spins."@en ;
     :inventedBy :MikeMcGill ; :inventedYear "1984"^^xsd:gYear ;
@@ -332,7 +332,7 @@ CONVENTION
     skos:historyNote "Done first at a summer camp in Sweden and named after McGill. It reset what was thought possible on vert and is the direct ancestor of the 720 and the 900."@en ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:SevenTwenty a :Airtrick, owl:NamedIndividual ;
+:SevenTwenty a :AirTrick, owl:NamedIndividual ;
     rdfs:label "720" ; skos:prefLabel "720"@en ;
     skos:definition "Two full rotations in the air on vert."@en ;
     :firstMakeBy :TonyHawk ; :inventedYear "1985"^^xsd:gYear ;
@@ -342,7 +342,7 @@ CONVENTION
     :difficulty :pro ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:NineHundred a :Airtrick, owl:NamedIndividual ;
+:NineHundred a :AirTrick, owl:NamedIndividual ;
     rdfs:label "900" ; skos:prefLabel "900"@en ;
     skos:definition "Two and a half rotations in the air on vert."@en ;
     :firstMakeBy :TonyHawk ; :inventedYear "1999"^^xsd:gYear ;
@@ -353,7 +353,7 @@ CONVENTION
     skos:historyNote "Landed by Tony Hawk at the 1999 X Games after years of attempts by several skaters. Probably the single most widely known moment in skateboarding."@en ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:BodyJar a :Airtrick, owl:NamedIndividual ;
+:BodyJar a :AirTrick, owl:NamedIndividual ;
     rdfs:label "Body Jar" ; skos:prefLabel "Body Jar"@en ;
     skos:definition "A backside air where the tail is jarred against the coping on the way back in."@en ;
     :typeOfAir :backsideAirType ;
@@ -366,7 +366,8 @@ CONVENTION
 # TRICKS — GRAB
 # ===========================================================================
 
-:WeddleGrab a :Grabtrick, owl:NamedIndividual ;
+:WeddleGrab a :GrabTrick, owl:NamedIndividual ;
+    rdfs:seeAlso <https://github.com/skateboard-trickology/trickology/blob/main/notes/tricks/mute-grab.md> ;
     rdfs:label "Weddle Grab" ; skos:prefLabel "Weddle grab"@en ;
     skos:altLabel "Mute grab"@en , "Mute air"@en , "Mutegrab"@en ;
     skos:definition "A grab where the front hand takes the toe-side edge between the feet."@en ;
@@ -379,10 +380,9 @@ CONVENTION
     skos:historyNote "Chris Weddle was a deaf amateur skater at Colton in the early eighties. When the trick was named after him, the people naming it called him the quiet, mute guy, and mute air stuck for nearly forty years. Weddle has said he would have chosen deaf grab or Weddle grab, since he is deaf and not mute. The renaming was taken up publicly by Tony Hawk in 2021."@en ;
     skos:changeNote "Renamed from mute grab to Weddle grab. The IRI stays :WeddleGrab; the old name lives on as skos:altLabel."@en ;
     dcterms:source <https://www.instagram.com/p/CDy21PIJWBZ/> ;
-    rdfs:seeAlso <https://github.com/skateboard-trickology/skateboard-trickology/blob/main/notes/mute-grab.md> ;
     :reviewStatus :inReview ; :confidence :highConfidence .
 
-:IndyGrab a :Grabtrick, owl:NamedIndividual ;
+:IndyGrab a :GrabTrick, owl:NamedIndividual ;
     rdfs:label "Indy Grab" ; skos:prefLabel "Indy grab"@en ; skos:altLabel "Backside grab"@en ;
     skos:definition "A grab where the back hand takes the toe-side edge between the feet."@en ;
     :typeOfGrab :backsideGrabType ;
@@ -390,7 +390,7 @@ CONVENTION
     skos:historyNote "Named after Independent Trucks. The naming of this grab is what set off the argument that ended in the mute, later Weddle, grab being named."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:Stalefish a :Grabtrick, owl:NamedIndividual ;
+:Stalefish a :GrabTrick, owl:NamedIndividual ;
     rdfs:label "Stalefish" ; skos:prefLabel "Stalefish"@en ;
     skos:definition "A grab where the back hand reaches behind the back leg and takes the heel-side edge."@en ;
     :inventedBy :TonyHawk ; :inventedYear "1989"^^xsd:gYear ;
@@ -399,21 +399,21 @@ CONVENTION
     skos:historyNote "Named at a summer camp in Sweden, reportedly after the food on offer there."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:Melon a :Grabtrick, owl:NamedIndividual ;
+:Melon a :GrabTrick, owl:NamedIndividual ;
     rdfs:label "Melon" ; skos:prefLabel "Melon"@en ; skos:altLabel "Melancholy"@en ;
     skos:definition "A grab where the front hand reaches behind the front leg and takes the heel-side edge."@en ;
     :typeOfGrab :melonGrabType ;
     :difficulty :intermediate ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:NoseGrab a :Grabtrick, owl:NamedIndividual ;
+:NoseGrab a :GrabTrick, owl:NamedIndividual ;
     rdfs:label "Nose Grab" ; skos:prefLabel "Nose grab"@en ;
     skos:definition "A grab of the nose of the board with the front hand."@en ;
     :typeOfGrab :noseGrabType ;
     :difficulty :basic ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:TailGrab a :Grabtrick, owl:NamedIndividual ;
+:TailGrab a :GrabTrick, owl:NamedIndividual ;
     rdfs:label "Tail Grab" ; skos:prefLabel "Tail grab"@en ;
     skos:definition "A grab of the tail of the board with the back hand."@en ;
     :typeOfGrab :tailGrabType ;
@@ -424,28 +424,29 @@ CONVENTION
 # TRICKS — GRIND
 # ===========================================================================
 
-:FiftyFifty a :Grindtrick, owl:NamedIndividual ;
+:FiftyFifty a :GrindTrick, owl:NamedIndividual ;
     rdfs:label "50-50" ; skos:prefLabel "50-50"@en ; skos:altLabel "Fifty-fifty"@en ;
     skos:definition "Both trucks grinding along the obstacle at once."@en ;
     :typeOfGrind :fiftyFiftyGrindType ;
     :difficulty :basic ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:FiveO a :Grindtrick, owl:NamedIndividual ;
+:FiveO a :GrindTrick, owl:NamedIndividual ;
     rdfs:label "5-0" ; skos:prefLabel "5-0"@en ; skos:altLabel "Five-0"@en ;
     skos:definition "Grinding on the back truck alone with the nose held up, a manual on the obstacle."@en ;
     :typeOfGrind :fiveOGrindType ;
     :difficulty :intermediate ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:Nosegrind a :Grindtrick, owl:NamedIndividual ;
+:Nosegrind a :GrindTrick, owl:NamedIndividual ;
     rdfs:label "Nosegrind" ; skos:prefLabel "Nosegrind"@en ;
     skos:definition "Grinding on the front truck alone with the tail held up."@en ;
     :typeOfGrind :noseGrindType ;
     :difficulty :intermediate ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:SmithGrind a :Grindtrick, owl:NamedIndividual ;
+:SmithGrind a :GrindTrick, owl:NamedIndividual ;
+    rdfs:seeAlso <https://github.com/skateboard-trickology/trickology/blob/main/notes/tricks/smith-grind.md> ;
     rdfs:label "Smith Grind" ; skos:prefLabel "Smith grind"@en ;
     skos:definition "Grinding on the back truck while the front truck dips down below the obstacle on the near side."@en ;
     :inventedBy :MikeSmith ;
@@ -455,10 +456,9 @@ CONVENTION
     :typeOfGrind :smithGrindType ;
     :difficulty :intermediate ;
     skos:historyNote "The frontside version is Mike Smith's, from the early eighties. Monty Nolder was first to do it backside, which is why that version carries his name."@en ;
-    rdfs:seeAlso <https://github.com/skateboard-trickology/skateboard-trickology/blob/main/notes/smith-grind.md> ;
     :reviewStatus :inReview ; :confidence :highConfidence .
 
-:MontyGrind a :Grindtrick, owl:NamedIndividual ;
+:MontyGrind a :GrindTrick, owl:NamedIndividual ;
     rdfs:label "Monty Grind" ; skos:prefLabel "Monty grind"@en ; skos:altLabel "Backside smith grind"@en ;
     skos:definition "A smith grind done backside."@en ;
     :inventedBy :MontyNolder ;
@@ -470,7 +470,8 @@ CONVENTION
     skos:editorialNote "Modelled as smithGrindType plus approachDirection backside, rather than as its own GrindType value. That is a claim: it says a monty grind is a smith grind done a particular way, not a separate trick. Worth testing on the review round — if skaters treat it as its own trick, it needs its own enum value."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:LosiGrind a :Grindtrick, owl:NamedIndividual ;
+:LosiGrind a :GrindTrick, owl:NamedIndividual ;
+    rdfs:seeAlso <https://github.com/skateboard-trickology/trickology/blob/main/notes/tricks/losi-grind.md> ;
     rdfs:label "Losi Grind" ; skos:prefLabel "Losi grind"@en ;
     skos:altLabel "Over-willy"@en , "Nose feeble"@en ;
     skos:definition "Grinding on the front truck while the back truck hangs over the far side of the obstacle."@en ;
@@ -481,10 +482,9 @@ CONVENTION
     :typeOfGrind :losiGrindType ;
     :difficulty :advanced ;
     skos:historyNote "Named after Allen Losi. Effectively a front-truck feeble grind. Dating is uncertain — the note says late eighties with a question mark."@en ;
-    rdfs:seeAlso <https://github.com/skateboard-trickology/skateboard-trickology/blob/main/notes/losi-grind.md> ;
     :reviewStatus :inReview ; :confidence :highConfidence .
 
-:FeebleGrind a :Grindtrick, owl:NamedIndividual ;
+:FeebleGrind a :GrindTrick, owl:NamedIndividual ;
     rdfs:label "Feeble Grind" ; skos:prefLabel "Feeble grind"@en ;
     skos:definition "Grinding on the back truck with the nose hanging down over the far side of the obstacle."@en ;
     :typeOfGrind :feebleGrindType ;
@@ -492,7 +492,7 @@ CONVENTION
     skos:scopeNote "The mirror of a smith grind: same truck, opposite side for the free end."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:CrookedGrind a :Grindtrick, owl:NamedIndividual ;
+:CrookedGrind a :GrindTrick, owl:NamedIndividual ;
     rdfs:label "Crooked Grind" ; skos:prefLabel "Crooked grind"@en ;
     skos:altLabel "Crooks"@en , "K-grind"@en ;
     skos:definition "Grinding on the front truck at an angle with the nose pressed over the obstacle."@en ;
@@ -502,7 +502,7 @@ CONVENTION
     skos:historyNote "Came up in the early nineties street scene. The K-grind name points at Eric Koston."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:Hurricane a :Grindtrick, owl:NamedIndividual ;
+:Hurricane a :GrindTrick, owl:NamedIndividual ;
     rdfs:label "Hurricane" ; skos:prefLabel "Hurricane"@en ;
     skos:definition "An inward-turning grind on the back truck with the board rotated so the nose points back over the obstacle."@en ;
     :typeOfGrind :hurricaneGrindType ;
@@ -559,53 +559,53 @@ CONVENTION
 # TRICKS — CURB AND LIP
 # ===========================================================================
 
-:AxleStall a :CurbAndLiptrick, owl:NamedIndividual ;
+:AxleStall a :CurbAndLipTrick, owl:NamedIndividual ;
     rdfs:label "Axle Stall" ; skos:prefLabel "Axle stall"@en ;
     skos:definition "Coming up the transition and resting both trucks on the coping before dropping back in."@en ;
-    :typeOfCurbAndLiptrick :axleStallLiptrickType ;
+    :typeOfCurbAndLipTrick :axleStallLipTrickType ;
     :terrain :transition ;
     :difficulty :basic ;
     skos:scopeNote "Intrinsically a lip trick: it cannot be done anywhere but on a lip. Contrast the smith grind, which is a lip trick only in some contexts. See open question 3."@en ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:RocknRoll a :CurbAndLiptrick, owl:NamedIndividual ;
+:RocknRoll a :CurbAndLipTrick, owl:NamedIndividual ;
     rdfs:label "Rock'n Roll" ; skos:prefLabel "Rock'n roll"@en ;
     skos:definition "Rocking the middle of the deck over the coping, then turning back in nose first."@en ;
-    :typeOfCurbAndLiptrick :rocknRollLiptrickType ;
+    :typeOfCurbAndLipTrick :rocknRollLipTrickType ;
     :terrain :transition ;
     :difficulty :basic ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:Disaster a :CurbAndLiptrick, owl:NamedIndividual ;
+:Disaster a :CurbAndLipTrick, owl:NamedIndividual ;
     rdfs:label "Disaster" ; skos:prefLabel "Disaster"@en ;
     skos:definition "Turning in the air and landing with the middle of the deck across the coping, nose pointing down the transition."@en ;
-    :typeOfCurbAndLiptrick :disasterLiptrickType ;
+    :typeOfCurbAndLipTrick :disasterLipTrickType ;
     :terrain :transition ;
     :difficulty :intermediate ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:Nosepick a :CurbAndLiptrick, owl:NamedIndividual ;
+:Nosepick a :CurbAndLipTrick, owl:NamedIndividual ;
     rdfs:label "Nosepick" ; skos:prefLabel "Nosepick"@en ;
     skos:definition "Setting the front truck alone on the coping with the tail up, then dropping back in."@en ;
     :inventedBy :SteveAlba ;
-    :typeOfCurbAndLiptrick :nosepickLiptrickType ;
+    :typeOfCurbAndLipTrick :nosepickLipTrickType ;
     :terrain :transition ;
     :difficulty :intermediate ;
     skos:editorialNote "Attribution to Salba is the common claim. Confirm."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
-:TailStall a :CurbAndLiptrick, owl:NamedIndividual ;
+:TailStall a :CurbAndLipTrick, owl:NamedIndividual ;
     rdfs:label "Tail Stall" ; skos:prefLabel "Tail stall"@en ;
     skos:definition "Resting on the tail on the coping, board pointing up out of the transition."@en ;
-    :typeOfCurbAndLiptrick :tailStallLiptrickType ;
+    :typeOfCurbAndLipTrick :tailStallLipTrickType ;
     :terrain :transition ;
     :difficulty :basic ;
     :reviewStatus :unreviewed ; :confidence :highConfidence .
 
-:ZingZing a :CurbAndLiptrick, owl:NamedIndividual ;
+:ZingZing a :CurbAndLipTrick, owl:NamedIndividual ;
     rdfs:label "Zing Zing" ; skos:prefLabel "Zing zing"@en ;
     skos:definition "A lip trick where the obstacle is used as a pivot point to redirect the board."@en ;
-    :typeOfCurbAndLiptrick :zingZingLiptrickType ;
+    :typeOfCurbAndLipTrick :zingZingLipTrickType ;
     :terrain :transition ;
     :difficulty :advanced ;
     skos:editorialNote "The motivating case for a hasMotionType property with a pivoting value: what happens here is neither grinding nor stalling nor sliding. See open question 5. The description above is thin and needs a skater who actually does them."@en ;
@@ -645,15 +645,18 @@ CONVENTION
     :reviewStatus :unreviewed ; :confidence :lowConfidence .
 
 :Sadplant a :HandplantTrick, owl:NamedIndividual ;
+    rdfs:seeAlso <https://github.com/skateboard-trickology/trickology/blob/main/notes/tricks/sadplant.md> ;
     rdfs:label "Sadplant" ; skos:prefLabel "Sadplant"@en ;
     skos:definition "A handplant with the front leg straightened and the back leg tucked, grabbing the board."@en ;
-    :typeOfHandplant :sadplantHandplantType ;
+    :typeOfHandplant :invertHandplantType ;
+    :hasTweak :sad ;
     :terrain :transition ;
     :difficulty :advanced ;
     skos:historyNote "Definition taken from Jeff Grosso."@en ;
     :reviewStatus :unreviewed ; :confidence :mediumConfidence .
 
 :Millerflip a :HandplantTrick, owl:NamedIndividual ;
+    rdfs:seeAlso <https://github.com/skateboard-trickology/trickology/blob/main/notes/tricks/miller-flip.md> ;
     rdfs:label "Millerflip" ; skos:prefLabel "Millerflip"@en ;
     skos:definition "A handplant that carries on rotating and flips back into the transition rather than coming back the way it went up."@en ;
     :inventedBy :DarrellMiller ;

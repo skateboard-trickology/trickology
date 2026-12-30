@@ -1,4 +1,4 @@
-@prefix :        <https://skateboard.ontology/tricks#> .
+@prefix :        <https://w3id.org/trickology#> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
@@ -11,13 +11,13 @@
 # ONTOLOGY HEADER  (TBox)
 # ===========================================================================
 
-<https://skateboard.ontology/tricks>
+<https://w3id.org/trickology>
     a owl:Ontology ;
     rdfs:label "Skateboard Trickology" ;
     owl:versionInfo "0.4" ;
-    owl:versionIRI <https://skateboard.ontology/tricks/0.4> ;
+    owl:versionIRI <https://w3id.org/trickology/0.4> ;
     dcterms:creator "Geir Myrind" ;
-    rdfs:seeAlso <https://github.com/skateboard-trickology/skateboard-trickology> ;
+    rdfs:seeAlso <https://github.com/skateboard-trickology/trickology> ;
     rdfs:comment """
 Skateboard Trickology — an OWL ontology for describing and classifying
 skateboarding tricks. Derived from the UML class model
@@ -28,7 +28,7 @@ pre-coordinated Spin vocabulary. Trick and Skater individuals live in a
 separate ABox file (trickology-instances.ttl) that owl:imports this one.
 
 NAMING CONVENTIONS
-  Classes                PascalCase              :Grindtrick
+  Classes                PascalCase              :GrindTrick
   Properties             lowerCamelCase          :typeOfGrind
   Enumeration values     lowerCamelCase          :backside
   Trick / Skater IRIs    PascalCase              :SmithGrind
@@ -37,7 +37,7 @@ NAMING CONVENTIONS
   alone: the trick is :SmithGrind, the GrindType value is :smithGrindType.
   All classifier enumerations (AirType, GrabType, FlipType, GrindType,
   SlideType, FlatlandType, HandplantType, FootplantType,
-  CurbAndLiptrickType, ManualType, ShoveItType, TakeOffType) apply the
+  CurbAndLipTrickType, ManualType, ShoveItType, TakeOffType) apply the
   suffix throughout, for consistency rather than only where a collision
   exists today. This is the systematic form of what was previously called
   "the Ollie problem".
@@ -168,14 +168,14 @@ CARDINALITY
 :GrabStyle a owl:Class ;
     rdfs:label "GrabStyle" ;
     skos:definition "How the body is shaped while grabbing — the styling of a grab rather than which hand goes where."@en ;
-    owl:oneOf ( :nosebone :tucknee :tailbone :stiffy :stinkbug :tweak ) .
+    owl:oneOf ( :nosebone :tucknee :tailbone :stiffy :stinkbug :tweakGrabStyle ) .
 
 :nosebone a :GrabStyle, owl:NamedIndividual ; rdfs:label "nosebone" .
 :tucknee  a :GrabStyle, owl:NamedIndividual ; rdfs:label "tucknee" .
 :tailbone a :GrabStyle, owl:NamedIndividual ; rdfs:label "tailbone" .
 :stiffy   a :GrabStyle, owl:NamedIndividual ; rdfs:label "stiffy" .
 :stinkbug a :GrabStyle, owl:NamedIndividual ; rdfs:label "stinkbug" .
-:tweak    a :GrabStyle, owl:NamedIndividual ; rdfs:label "tweak" .
+:tweakGrabStyle    a :GrabStyle, owl:NamedIndividual ; rdfs:label "tweak" .
 
 # ===========================================================================
 # ENUMERATIONS — CLASSIFIERS
@@ -316,13 +316,31 @@ CARDINALITY
 :stepOffFlatlandType     a :FlatlandType, owl:NamedIndividual ; rdfs:label "step off" .
 :noComplyFlatlandType    a :FlatlandType, owl:NamedIndividual ; rdfs:label "no comply" .
 
+# --- Tweak ---
+# A styling component, independent of base trick and grab.
+
+:Tweak a owl:Class ;
+    rdfs:label "Tweak" ; skos:prefLabel "Tweak"@en ;
+    skos:definition "A body or board styling applied to a trick, independent of the base trick and the grab."@en ;
+    owl:oneOf ( :sad :shifty ) .
+
+:sad a :Tweak, owl:NamedIndividual ; rdfs:label "sad" ; skos:prefLabel "sad"@en ;
+    skos:definition "Front leg straightened and back leg tucked in."@en ;
+    skos:historyNote "Definition after Jeff Grosso."@en .
+:shifty a :Tweak, owl:NamedIndividual ; rdfs:label "shifty" ; skos:prefLabel "shifty"@en ;
+    skos:definition "The lower body and board are turned away from the shoulders and brought back before landing."@en .
+
+:hasTweak a owl:ObjectProperty ;
+    rdfs:domain :Trick ; rdfs:range :Tweak ; rdfs:label "hasTweak" ;
+    skos:definition "A tweak applied in the trick. Several are allowed."@en .
+
 # --- HandplantType ---
 
 :HandplantType a owl:Class ;
     rdfs:label "HandplantType" ;
     owl:oneOf ( :invertHandplantType :andrechtHandplantType :eggplantHandplantType
                 :goodBuddyHandplantType :laybackAirHandplantType
-                :millerflipHandplantType :sadplantHandplantType ) .
+                :millerflipHandplantType ) .
 
 :invertHandplantType     a :HandplantType, owl:NamedIndividual ; rdfs:label "invert" .
 :andrechtHandplantType   a :HandplantType, owl:NamedIndividual ; rdfs:label "andrecht" .
@@ -331,9 +349,6 @@ CARDINALITY
     skos:definition "Fakie eggplant."@en .
 :laybackAirHandplantType a :HandplantType, owl:NamedIndividual ; rdfs:label "layback air" .
 :millerflipHandplantType a :HandplantType, owl:NamedIndividual ; rdfs:label "millerflip" .
-:sadplantHandplantType   a :HandplantType, owl:NamedIndividual ; rdfs:label "sadplant" ;
-    skos:definition "Front leg straightened and back leg tucked while grabbing the board."@en ;
-    skos:historyNote "Definition after Jeff Grosso."@en .
 
 # --- FootplantType ---
 
@@ -351,30 +366,30 @@ CARDINALITY
     skos:definition "A frontside bean plant."@en .
 :sweeperFootplantType   a :FootplantType, owl:NamedIndividual ; rdfs:label "sweeper" .
 
-# --- CurbAndLiptrickType ---
+# --- CurbAndLipTrickType ---
 
-:CurbAndLiptrickType a owl:Class ;
-    rdfs:label "CurbAndLiptrickType" ;
-    owl:oneOf ( :axleStallLiptrickType :fiveOStallLiptrickType :rocknRollLiptrickType
-                :smithStallLiptrickType :noseStallLiptrickType :tailStallLiptrickType
-                :nosepickLiptrickType :pivotLiptrickType :stapleGunLiptrickType
-                :disasterLiptrickType :zingZingLiptrickType :tailBlockLiptrickType
-                :bluntLiptrickType :nosebluntLiptrickType ) .
+:CurbAndLipTrickType a owl:Class ;
+    rdfs:label "CurbAndLipTrickType" ;
+    owl:oneOf ( :axleStallLipTrickType :fiveOStallLipTrickType :rocknRollLipTrickType
+                :smithStallLipTrickType :noseStallLipTrickType :tailStallLipTrickType
+                :nosepickLipTrickType :pivotLipTrickType :stapleGunLipTrickType
+                :disasterLipTrickType :zingZingLipTrickType :tailBlockLipTrickType
+                :bluntLipTrickType :nosebluntLipTrickType ) .
 
-:axleStallLiptrickType  a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "axle stall" .
-:fiveOStallLiptrickType a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "five-0 stall" .
-:rocknRollLiptrickType  a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "rock'n roll" .
-:smithStallLiptrickType a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "smith stall" .
-:noseStallLiptrickType  a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "nose stall" .
-:tailStallLiptrickType  a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "tail stall" .
-:nosepickLiptrickType   a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "nosepick" .
-:pivotLiptrickType      a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "pivot" .
-:stapleGunLiptrickType  a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "staple gun" .
-:disasterLiptrickType   a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "disaster" .
-:zingZingLiptrickType   a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "zing zing" .
-:tailBlockLiptrickType  a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "tail block" .
-:bluntLiptrickType      a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "blunt" .
-:nosebluntLiptrickType  a :CurbAndLiptrickType, owl:NamedIndividual ; rdfs:label "noseblunt" .
+:axleStallLipTrickType  a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "axle stall" .
+:fiveOStallLipTrickType a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "five-0 stall" .
+:rocknRollLipTrickType  a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "rock'n roll" .
+:smithStallLipTrickType a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "smith stall" .
+:noseStallLipTrickType  a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "nose stall" .
+:tailStallLipTrickType  a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "tail stall" .
+:nosepickLipTrickType   a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "nosepick" .
+:pivotLipTrickType      a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "pivot" .
+:stapleGunLipTrickType  a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "staple gun" .
+:disasterLipTrickType   a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "disaster" .
+:zingZingLipTrickType   a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "zing zing" .
+:tailBlockLipTrickType  a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "tail block" .
+:bluntLipTrickType      a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "blunt" .
+:nosebluntLipTrickType  a :CurbAndLipTrickType, owl:NamedIndividual ; rdfs:label "noseblunt" .
 
 # --- ManualType ---
 
@@ -463,16 +478,16 @@ CARDINALITY
 
 # --- Trick families ---
 
-:Airtrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "Airtrick" ;
+:AirTrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "AirTrick" ;
     skos:definition "A trick performed in the air, typically on transition."@en .
 
-:Grabtrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "Grabtrick" ;
+:GrabTrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "GrabTrick" ;
     skos:definition "A trick where a hand grabs the board."@en .
 
-:Fliptrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "Fliptrick" ;
+:FlipTrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "FlipTrick" ;
     skos:definition "A trick where the board rotates around its long axis."@en .
 
-:Grindtrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "Grindtrick" ;
+:GrindTrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "GrindTrick" ;
     skos:definition "A trick where one or both trucks grind on an obstacle."@en .
 
 :SlideTrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "SlideTrick" ;
@@ -487,7 +502,7 @@ CARDINALITY
 :FootplantTrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "FootplantTrick" ;
     skos:definition "A trick where a foot is planted on the obstacle or ground."@en .
 
-:CurbAndLiptrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "CurbAndLiptrick" ;
+:CurbAndLipTrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "CurbAndLipTrick" ;
     skos:definition "A stall or lip trick on a curb, ledge or coping."@en .
 
 :ManualTrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "ManualTrick" ;
@@ -542,9 +557,9 @@ CARDINALITY
     rdfs:domain :Spin ; rdfs:range :Direction ; rdfs:label "direction" .
 
 :travelDirection a owl:ObjectProperty ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( :Airtrick :Grindtrick :SlideTrick ) ] ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :AirTrick :GrindTrick :SlideTrick ) ] ;
     rdfs:range :TravelDirection ; rdfs:label "travelDirection" ;
-    skos:historyNote "The UML has hasTravelDirection on SlideTrick only; normalised to one property shared by Airtrick, Grindtrick and SlideTrick."@en .
+    skos:historyNote "The UML has hasTravelDirection on SlideTrick only; normalised to one property shared by AirTrick, GrindTrick and SlideTrick."@en .
 
 :boardOrientation a owl:ObjectProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( :SlideTrick :FlatlandTrick ) ] ;
@@ -553,19 +568,19 @@ CARDINALITY
 # --- family classifiers ---
 
 :typeOfAir a owl:ObjectProperty ;
-    rdfs:domain :Airtrick ; rdfs:range :AirType ; rdfs:label "typeOfAir" .
+    rdfs:domain :AirTrick ; rdfs:range :AirType ; rdfs:label "typeOfAir" .
 
 :typeOfGrab a owl:ObjectProperty ;
-    rdfs:domain :Grabtrick ; rdfs:range :GrabType ; rdfs:label "typeOfGrab" .
+    rdfs:domain :GrabTrick ; rdfs:range :GrabType ; rdfs:label "typeOfGrab" .
 
 :grabstyle a owl:ObjectProperty ;
-    rdfs:domain :Grabtrick ; rdfs:range :GrabStyle ; rdfs:label "grabstyle" .
+    rdfs:domain :GrabTrick ; rdfs:range :GrabStyle ; rdfs:label "grabstyle" .
 
 :flipType a owl:ObjectProperty ;
-    rdfs:domain :Fliptrick ; rdfs:range :FlipType ; rdfs:label "flipType" .
+    rdfs:domain :FlipTrick ; rdfs:range :FlipType ; rdfs:label "flipType" .
 
 :typeOfGrind a owl:ObjectProperty ;
-    rdfs:domain :Grindtrick ; rdfs:range :GrindType ; rdfs:label "typeOfGrind" .
+    rdfs:domain :GrindTrick ; rdfs:range :GrindType ; rdfs:label "typeOfGrind" .
 
 :typeOfSlide a owl:ObjectProperty ;
     rdfs:domain :SlideTrick ; rdfs:range :SlideType ; rdfs:label "typeOfSlide" .
@@ -579,8 +594,8 @@ CARDINALITY
 :typeOfFootplant a owl:ObjectProperty ;
     rdfs:domain :FootplantTrick ; rdfs:range :FootplantType ; rdfs:label "typeOfFootplant" .
 
-:typeOfCurbAndLiptrick a owl:ObjectProperty ;
-    rdfs:domain :CurbAndLiptrick ; rdfs:range :CurbAndLiptrickType ; rdfs:label "typeOfCurbAndLiptrick" .
+:typeOfCurbAndLipTrick a owl:ObjectProperty ;
+    rdfs:domain :CurbAndLipTrick ; rdfs:range :CurbAndLipTrickType ; rdfs:label "typeOfCurbAndLipTrick" .
 
 :typeOfManual a owl:ObjectProperty ;
     rdfs:domain :ManualTrick ; rdfs:range :ManualType ; rdfs:label "typeOfManual" .
@@ -631,7 +646,7 @@ CARDINALITY
     skos:editorialNote "Candidate for promotion to a Scene class if the review round shows scenes matter."@en .
 
 :boardflipCount a owl:DatatypeProperty ;
-    rdfs:domain :Fliptrick ; rdfs:range xsd:integer ; rdfs:label "boardflipCount" ;
+    rdfs:domain :FlipTrick ; rdfs:range xsd:integer ; rdfs:label "boardflipCount" ;
     skos:definition "Number of full board flips: 1 single, 2 double, and so on."@en .
 
 :country a owl:DatatypeProperty ;
