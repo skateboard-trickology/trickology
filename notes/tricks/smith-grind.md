@@ -1,5 +1,5 @@
 ---
-iri: :SmithGrind
+iri: :smithGrind
 label: Smith grind
 aliases: []
 type: Trick
@@ -9,9 +9,8 @@ tags:
 inventedYear: 1980
 inventor: Mike Smith
 popularized-by:
-  - [[mike-smith | Mike Smith]]
-  - [[monty-nolder | Monty Nolder]]
-
+  - - - mike-smith | Mike Smith
+  - - - monty-nolder | Monty Nolder
 origin: Californian vert/park scene, early 1980s
 status: in-ontology
 confidence: high

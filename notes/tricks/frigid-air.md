@@ -1,5 +1,5 @@
 ---
-iri: :frigid-air
+iri: :frigidAir
 label: Frigid air
 aliases:
   - One foot air

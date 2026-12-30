@@ -1,5 +1,5 @@
 ---
-iri: :LosiGrind
+iri: :losiGrind
 label: Losi grind
 aliases: []
 type: Trick
@@ -9,8 +9,9 @@ tags:
   - Trick
 inventedYear: 1980s
 inventor: allen-losi
-popularized-by: [allen-losi]
-origin: "Californian vert/park scene, early 1980s"
+popularized-by:
+  - allen-losi
+origin: Californian vert/park scene, early 1980s
 status: draft
 confidence: high
 sources: []

@@ -1,6 +1,6 @@
 ---
 type: reference
-tags: [howto]
+tags: [howto]commti
 ---
 
 # Git-huskeliste

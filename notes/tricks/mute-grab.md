@@ -1,5 +1,5 @@
 ---
-iri: :MuteGrab
+iri: :muteGrab
 label: Weddle grab
 aliases:
   - Mute grab
@@ -12,8 +12,8 @@ tags:
 inventedYear: 1981
 inventor: Chris Weddle
 popularized-by:
-  - [[chris-weddle|Chris Weddle]]
-  - [[tony-hawk | Tony Hawk]]
+  - - - chris-weddle|Chris Weddle
+  - - - tony-hawk | Tony Hawk
 origin: Californian vert/park scene, early 1980s
 status: in-ontology
 confidence: high
