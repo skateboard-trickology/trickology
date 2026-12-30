@@ -10,9 +10,9 @@
 # INSTANCE DATA  (ABox)
 # ===========================================================================
 
-<https://w3id.org/skateboard-trickology/instances>
+<https://w3id.org/skateboard-trickology/tricks>
     a owl:Ontology ;
-    rdfs:label "Skateboard Trickology — instances" ;
+    rdfs:label "Skateboard Trickology — tricks" ;
     owl:versionInfo "0.4" ;
     owl:imports <https://w3id.org/skateboard-trickology> ;
     rdfs:seeAlso <https://github.com/skateboard-trickology/trickology> ;

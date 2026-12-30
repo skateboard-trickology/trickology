@@ -25,7 +25,7 @@ skateboarding tricks. Derived from the UML class model
 
 This file is the TBox only: classes, properties, enumerations and the
 pre-coordinated Spin vocabulary. Trick and Skater individuals live in a
-separate ABox file (trickology-instances.ttl) that owl:imports this one.
+separate ABox file (trickology-tricks.ttl) that owl:imports this one.
 
 NAMING CONVENTIONS
   Classes                PascalCase              :GrindTrick
