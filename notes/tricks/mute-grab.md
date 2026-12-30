@@ -1,5 +1,5 @@
 ---
-iri: :muteGrab
+iri: :MuteGrab
 label: Weddle grab
 aliases:
   - Mute grab

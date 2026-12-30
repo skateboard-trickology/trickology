@@ -1,5 +1,5 @@
 ---
-iri: :smithGrind
+iri: :SmithGrind
 label: Smith grind
 aliases: []
 type: Trick

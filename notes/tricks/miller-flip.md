@@ -1,5 +1,5 @@
 ---
-iri: :millerFlip
+iri: :MillerFlip
 label: Miller flip
 aliases: []
 type: Trick

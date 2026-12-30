@@ -1,5 +1,5 @@
 ---
-iri: :losiGrind
+iri: :LosiGrind
 label: Losi grind
 aliases: []
 type: Trick
