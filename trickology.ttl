@@ -19,19 +19,25 @@
     dcterms:creator "Geir Myrind" ;
     rdfs:seeAlso <https://github.com/skateboard-trickology/trickology> ;
     rdfs:comment """
-Skateboard Trickology — an OWL ontology for describing and classifying
-skateboarding tricks. Derived from the UML class model
-(skateboardingtrickology-UML2.4.1.xmi), which remains the source of truth.
+	
+Skateboard Trickology — an OWL ontology for describing any skateboarding tricks. 
+Derived from the UML class model (skateboardingtrickology-UML2.4.1.xmi) which remains the source of truth for 
+the structure of the ontology (classes, relatonships, properties and enums). 
 
-This file is the TBox only: classes, properties, enumerations and the
-pre-coordinated Spin vocabulary. Trick and Skater individuals live in a
-separate ABox file (trickology-tricks.ttl) that owl:imports this one.
+Each trick has descriptions and a separate markdown note page at https://github.com/skateboard-trickology/trickology/tree/main/notes
+
+This file is the skateboarding trickology only. It describes classes, their relationships and 
+properties and enumerations as a domain ontology for tricks. 
+
+Concrete trick instances and also sater individuals live in a
+separate file (trickology-tricks.ttl) that owl:imports this one.
 
 NAMING CONVENTIONS
-  Classes                PascalCase              :GrindTrick
+  Classes                UppperCamelCase         :GrindTrick
   Properties             lowerCamelCase          :typeOfGrind
   Enumeration values     lowerCamelCase          :backside
   Trick / Skater IRIs    PascalCase              :SmithGrind
+  
   An enumeration value whose name is also a trick name carries its
   enumeration class as a suffix, so that no two IRIs ever differ by case
   alone: the trick is :SmithGrind, the GrindType value is :smithGrindType.
@@ -57,8 +63,9 @@ CARDINALITY
 """ .
 
 # ===========================================================================
-# ENUMERATIONS — MODIFIERS
-# These describe how a trick is done. Their values are not trick names.
+# ENUMERATIONS 
+# These describes typically names for different types of tricks. For instance what 
+flips we have (kickflip, heelflip, 360 flip, varial flip etc). 
 # ===========================================================================
 
 :Direction a owl:Class ;
@@ -464,7 +471,7 @@ CARDINALITY
 :Trick a owl:Class ;
     rdfs:label "Trick" ;
     skos:definition "A skateboarding trick as an abstract, named concept — independent of any particular execution of it."@en ;
-    skos:scopeNote "Everything asserted on a Trick holds for the trick as named. Properties that vary between performances belong on a future TrickExecution class."@en ;
+    skos:scopeNote "Everything asserted on a Trick holds for the trick as named."@en ;
     rdfs:subClassOf
         [ a owl:Restriction ; owl:onProperty :approachDirection ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ,
         [ a owl:Restriction ; owl:onProperty :skaterSpin        ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ,
@@ -494,7 +501,7 @@ CARDINALITY
     skos:definition "A trick where the deck slides on an obstacle."@en .
 
 :FlatlandTrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "FlatlandTrick" ;
-    skos:definition "A trick belonging to the flatland/freestyle family."@en .
+    skos:definition "A trick done on the flat ground without any transition or obstacle involved  "@en .
 
 :HandplantTrick a owl:Class ; rdfs:subClassOf :Trick ; rdfs:label "HandplantTrick" ;
     skos:definition "A trick where a hand is planted on the obstacle or ground."@en .
@@ -515,8 +522,9 @@ CARDINALITY
     rdfs:subClassOf :Trick ,
         [ a owl:Restriction ; owl:onProperty :trickComponent ; owl:minCardinality "2"^^xsd:nonNegativeInteger ] ;
     rdfs:label "CompositeTrick" ;
-    skos:definition "A trick made up of two or more component tricks, performed as one."@en ;
-    skos:scopeNote "The UML puts 0..1 on the aggregate end. That is deliberately not carried over: a base trick such as a kickflip is a component of many composites."@en .
+    skos:definition "A trick made up of two or more tricks, performed as one trick"@en ;
+    skos:scopeNote "The UML puts 0..1 on the aggregate end. That is deliberately not 
+	carried over: a base trick such as a kickflip is a component of many composites."@en .
 
 # ===========================================================================
 # OBJECT PROPERTIES
