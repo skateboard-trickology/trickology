@@ -14,5 +14,7 @@ Is an indy nosebone the same as backside
 ## Ollie - is a base trick or just a trick? It as a take off type?
 
 
+## Hardflip - it is a kickflip trick like a kickflip varial. Frontside kickflip varial
 
-## 
+
+## Obstacle shows up as a necessary concept 
